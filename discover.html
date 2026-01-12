@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Connectly - Discover</title>
+<link rel="icon" type="image/png" href="images/favicon.png">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #151515;
+            --bg-tertiary: #1f1f1f;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0a0;
+            --accent: #6366f1;
+            --accent-hover: #4f46e5;
+            --border: #2a2a2a;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+        }
+
+        [data-theme="light"] {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f5f5f5;
+            --bg-tertiary: #e5e5e5;
+            --text-primary: #0a0a0a;
+            --text-secondary: #6b7280;
+            --border: #d1d5db;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background 0.3s, color 0.3s;
+            overflow-x: hidden;
+        }
+
+/* Header */
+        .header {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent), #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .icon-btn {
+            background: var(--bg-tertiary);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--text-primary);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .icon-btn:hover {
+            background: var(--accent);
+            transform: scale(1.1);
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -2px;
+            right: -2px;
+            background: var(--danger);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+@media (max-width: 768px) {
+    .header {
+        padding: 1rem;
+    }
+    .logo {
+        font-size: 1.2rem;
+    }
+  }
+@media (max-width: 480px) {
+    .header-actions {
+        gap: 0.5rem;
+    }
+    .icon-btn {
+        width: 36px;
+        height: 36px;
+    }
+
+}
+
+
+/* Bottom Nav */
+.bottom-nav{
+  position:fixed;bottom:0;left:0;right:0;
+  height:70px;
+  background:var(--bg-secondary);
+  border-top:1px solid var(--border);
+  display:flex;justify-content:space-around;align-items:center;
+  z-index:100;
+}
+.bottom-nav a{color:var(--text-secondary);font-size:1.2rem;text-decoration:none}
+.bottom-nav a.active{color:var(--accent)}
+
+/* Main */
+.main-container{max-width:960px;margin:auto;padding:1rem;display:flex;padding-bottom: 6rem;flex-direction:column;gap:1.5rem;}
+
+/* Tabs */
+.tabs{
+  display:flex;overflow-x:auto;gap:0.5rem;
+  margin-bottom:1rem;
+}
+.tab-btn{
+  flex-shrink:0;
+  padding:0.5rem 1rem;
+  border-radius:20px;
+  border:none;
+  background:var(--bg-tertiary);
+  color:var(--text-secondary);
+  cursor:pointer;
+  transition:.3s;
+}
+.tab-btn.active, .tab-btn:hover{
+  background:var(--accent);
+  color:#fff;
+}
+
+/* Sections inside tab */
+.tab-section{display:none;flex-direction:column;gap:1rem;}
+.tab-section.active{display:flex;}
+
+/* News Cards */
+.news-card{
+  display:flex;
+  gap:0.7rem; /* slightly more gap */
+  background:var(--bg-secondary);
+  border-radius:12px;
+  overflow:hidden;
+  align-items:center;
+  padding:0.4rem; /* padding around news cards */
+}
+.news-card img{
+  width:80px;
+  height:80px;
+  object-fit:cover;
+  border-radius:8px;
+}
+.news-card .news-content{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  gap:0.3rem;
+  padding:0.5rem 0;
+}
+.news-card .news-content h4{
+  font-size:0.95rem;
+  margin:0;
+}
+.news-card .news-content p{
+  font-size:0.8rem;
+  color:var(--text-secondary);
+  margin:0;
+  line-height:1.2;
+}
+
+/* User Cards */
+.user-card{
+  display:flex;
+  align-items:center;
+  gap:0.8rem;
+  background:var(--bg-secondary);
+  padding:0.6rem 0.8rem;
+  border-radius:12px;
+}
+.user-card img{
+  width:50px;height:50px;
+  border-radius:50%;
+  object-fit:cover;
+}
+.user-card button{
+  margin-left:auto;
+  padding:0.4rem 0.8rem;
+  border:none;
+  border-radius:8px;
+  background:var(--accent);
+  color:#fff;
+  cursor:pointer;
+}
+
+/* Post Cards */
+.post-card{
+  background: var(--bg-secondary);
+  border-radius: 12px;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  margin-bottom:1.5rem; /* increased spacing */
+}
+.post-card img{width:100%;height:180px;object-fit:cover;}
+.post-card .post-content{padding:0.8rem 1rem;}
+.post-card .post-content h4{margin-bottom:0.4rem;}
+.post-card .post-content p{color:var(--text-secondary);font-size:0.95rem;margin-bottom:0.6rem;}
+.post-actions{
+  display:flex;
+  align-items:center;
+  gap:1rem;
+  padding:0.6rem 1rem;
+  font-size:0.9rem;
+  color: var(--text-secondary);
+}
+.post-actions i{margin-right:0.3rem;cursor:pointer;transition:color .3s;}
+.post-actions i:hover{color:var(--accent);}
+.post-actions i{padding:0.4rem;border-radius:50%;}
+.post-actions i:active{background: var(--bg-tertiary);}
+
+/* Responsive */
+@media(max-width:768px){
+  .news-card img, .post-card img{height:140px;}
+  .tabs{gap:0.4rem;}
+}
+@media(max-width:480px){
+  .user-card{flex-direction:row;}
+  .user-card button{padding:0.35rem 0.75rem;font-size:0.8rem;}
+}
+
+</style>
+</head>
+<body data-theme="dark">
+
+<!-- Header -->
+<header class="header">
+  <div class="logo">
+    <i class="fas fa-circle-nodes"></i>
+    CONNECTLY
+  </div>
+  <div class="header-actions">
+    <button class="icon-btn"><i class="fas fa-search"></i></button>
+    <button class="icon-btn"><i class="fas fa-bell"></i><span class="notification-badge">3</span></button>
+    <button class="icon-btn" id="themeToggle"><i class="fas fa-moon"></i></button>
+    <button class="icon-btn" onclick="location.href='profile.html'"><i class="fas fa-user"></i></button>
+  </div>
+</header>
+
+<main class="main-container">
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="forYou">For You</button>
+    <button class="tab-btn" data-tab="trending">Trending</button>
+    <button class="tab-btn" data-tab="news">News</button>
+    <button class="tab-btn" data-tab="sports">Sports</button>
+  </div>
+
+  <!-- For You Tab -->
+  <div class="tab-section active" id="forYou">
+    <h2>Today's News</h2>
+    <div id="todaysNews"></div>
+
+    <h2>Trending News</h2>
+    <div id="trendingNews"></div>
+
+    <h2>Who to Follow</h2>
+    <div class="user-card">
+      <img src="https://picsum.photos/50?user1" alt="User 1">
+      <div class="user-info"><span>Alex Johnson</span><small>@alexdev</small></div>
+      <button>Follow</button>
+    </div>
+    <div class="user-card">
+      <img src="https://picsum.photos/50?user2" alt="User 2">
+      <div class="user-info"><span>Sarah Lee</span><small>@sarahcodes</small></div>
+      <button>Follow</button>
+    </div>
+    <div class="user-card">
+      <img src="https://picsum.photos/50?user3" alt="User 3">
+      <div class="user-info"><span>Mike Adams</span><small>@mikefrontend</small></div>
+      <button>Follow</button>
+    </div>
+
+    <h2>Posts For You</h2>
+    <div class="post-card">
+      <img src="https://picsum.photos/600/400?post1" alt="Post 1">
+      <div class="post-content">
+        <h4>Responsive Web Design</h4>
+        <p>Mobile-first CSS Grid & Flexbox layouts for scalable interfaces.</p>
+      </div>
+      <div class="post-actions">
+        <i class="fas fa-heart"></i> 128
+        <i class="fas fa-comment"></i> 32
+        <i class="fas fa-share"></i>
+      </div>
+    </div>
+    <div class="post-card">
+      <img src="https://picsum.photos/600/400?post2" alt="Post 2">
+      <div class="post-content">
+        <h4>JavaScript Frameworks</h4>
+        <p>React, Vue & Svelte comparison for modern frontend development.</p>
+      </div>
+      <div class="post-actions">
+        <i class="fas fa-heart"></i> 210
+        <i class="fas fa-comment"></i> 45
+        <i class="fas fa-share"></i>
+      </div>
+    </div>
+    <div class="post-card">
+      <img src="https://picsum.photos/600/400?post3" alt="Post 3">
+      <div class="post-content">
+        <h4>API Integration Projects</h4>
+        <p>Exploring REST & GraphQL APIs for modern web apps.</p>
+      </div>
+      <div class="post-actions">
+        <i class="fas fa-heart"></i> 180
+        <i class="fas fa-comment"></i> 30
+        <i class="fas fa-share"></i>
+      </div>
+    </div>
+  </div>
+
+  <!-- Trending Tab -->
+  <div class="tab-section" id="trending">
+    <h2>Trending Posts</h2>
+    <div class="post-card">
+      <img src="https://picsum.photos/600/400?trending1" alt="Trending 1">
+      <div class="post-content">
+        <h4>React 18 Features</h4>
+        <p>Understanding new features like concurrent rendering & Suspense.</p>
+      </div>
+      <div class="post-actions">
+        <i class="fas fa-heart"></i> 210
+        <i class="fas fa-comment"></i> 45
+        <i class="fas fa-share"></i>
+      </div>
+    </div>
+  </div>
+
+  <!-- News Tab -->
+  <div class="tab-section" id="news">
+    <h2>Latest News</h2>
+    <div id="newsFeed"></div>
+  </div>
+
+  <!-- Sports Tab -->
+  <div class="tab-section" id="sports">
+    <h2>Sports News</h2>
+    <div id="sportsFeed"></div>
+  </div>
+
+</main>
+
+<!-- Bottom Nav -->
+<nav class="bottom-nav">
+  <a href="index.html"><i class="fas fa-home"></i></a>
+  <a href="discover.html" class="active"><i class="fas fa-compass"></i></a>
+  <a href="communities.html"><i class="fas fa-users"></i></a>
+  <a href="saved.html"><i class="fas fa-bookmark"></i></a>
+  <a href="analytics.html"><i class="fas fa-chart-line"></i></a>
+  <a href="settings.html"><i class="fas fa-cog"></i></a>
+</nav>
+
+<script>
+// Theme toggle
+const body=document.body;
+document.getElementById('themeToggle').onclick=()=> body.dataset.theme=body.dataset.theme==='dark'?'light':'dark';
+
+// Tabs
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.onclick=()=>{
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const target=btn.dataset.tab;
+    document.querySelectorAll('.tab-section').forEach(s=>s.classList.remove('active'));
+    document.getElementById(target).classList.add('active');
+  }
+});
+
+// Fetch News using your API key
+const API_KEY='7b03b7a6d87a4bce9df611b06a2b392e';
+
+// Function to randomly pick a category for diversity
+// Function to randomly pick a category for diversity
+function getRandomCategory() {
+    const categories = ['entertainment', 'politics', 'technology', 'health'];
+    return categories[Math.floor(Math.random() * categories.length)];
+}
+
+async function fetchNews(containerId, category = 'general') {
+    const container = document.getElementById(containerId);
+    try {
+        // Random categories for "Today's News" and "Trending News"
+        if (containerId === 'todaysNews' || containerId === 'trendingNews') {
+            category = getRandomCategory();
+        }
+
+        const res = await fetch(`/.netlify/functions/news?category=${category}`);
+        const data = await res.json();
+
+        container.innerHTML = '';
+        if (!data.articles || data.articles.length === 0) {
+            container.innerHTML = '<p>No news available</p>';
+            return;
+        }
+
+        data.articles.forEach(article => {
+            const card = document.createElement('div');
+            card.className = 'news-card';
+            card.innerHTML = `
+                <img src="${article.urlToImage || 'https://picsum.photos/100/100'}" alt="News">
+                <div class="news-content">
+                    <h4>${article.title}</h4>
+                    <p>${article.description || ''}</p>
+                </div>
+            `;
+            container.appendChild(card);
+        });
+    } catch (e) {
+        container.innerHTML = '<p>Failed to load news</p>';
+        console.error(e);
+    }
+}
+
+// Load all news
+fetchNews('todaysNews');
+fetchNews('trendingNews');
+fetchNews('newsFeed', 'general');
+fetchNews('sportsFeed', 'sports');
+
+
+</script>
+</body>
+</html>

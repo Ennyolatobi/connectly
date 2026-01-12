@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Connectly - Analytics</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<!-- Add this in the <head> section -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+/* ================= ANALYTICS PAGE ================= */
+.main-container {
+  max-width: 960px;
+  margin: auto;
+  padding: 1rem;
+  padding-bottom: 6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Section Titles */
+.section h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+/* Stats Cards */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px,1fr));
+  gap: 1rem;
+}
+.stats-card {
+  background: var(--bg-secondary);
+  padding: 1rem;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  transition: transform 0.3s;
+}
+.stats-card:hover { transform: scale(1.03); }
+.stats-card img {
+  width: 40px;
+  height: 40px;
+}
+.stats-card span { font-weight: 600; color: var(--text-primary); }
+.stats-card small { color: var(--text-secondary); font-size: 0.85rem; }
+
+/* Activity Feed */
+.activity-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.activity-card {
+  display: flex;
+  gap: 1rem;
+  background: var(--bg-secondary);
+  border-radius: 12px;
+  padding: 0.8rem 1rem;
+  align-items: flex-start;
+  transition: transform 0.3s;
+}
+.activity-card:hover { transform: scale(1.02); }
+.activity-card img.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.activity-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.activity-info span.user { font-weight: 600; color: var(--text-primary); }
+.activity-info small { color: var(--text-secondary); font-size: 0.85rem; }
+
+/* Graph Placeholder */
+.graph-card {
+  background: var(--bg-secondary);
+  border-radius: 12px;
+  padding: 1rem;
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  font-size: 1rem;
+  font-style: italic;
+}
+
+/* Responsive */
+@media(max-width:768px){
+  .stats-grid { grid-template-columns: repeat(auto-fit, minmax(140px,1fr)); }
+  .activity-card img.avatar { width: 36px; height: 36px; }
+  .stats-card img { width: 32px; height: 32px; }
+}
+
+/* Dashboard Charts Row */
+.charts-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.chart-wrapper canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+}
+
+
+.chart-card {
+  width: 100%;
+  min-width: 0;
+}
+
+/* Chart Cards */
+.chart-card h2 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+/* Responsive adjustments */
+@media(max-width:1024px){
+  .charts-row { grid-template-columns: 1fr; }
+}
+
+.chart-wrapper {
+  position: relative;
+  width: 100%;
+  height: 320px;
+  background: var(--bg-secondary);
+  border-radius: 12px;
+  padding: 0.5rem;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .chart-wrapper {
+    height: 280px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .chart-wrapper {
+    height: 240px;
+  }
+}
+
+@media (max-width: 480px) {
+  .chart-wrapper {
+    height: 200px;
+  }
+}
+
+
+
+/* ================= BOTTOM NAV ================= */
+.bottom-nav{
+  position:fixed;bottom:0;left:0;right:0;
+  height:70px;
+  background:var(--bg-secondary);
+  border-top:1px solid var(--border);
+  display:flex;justify-content:space-around;align-items:center;
+}
+.bottom-nav a{color:var(--text-secondary);font-size:1.2rem;text-decoration:none}
+.bottom-nav a.active{color:var(--accent)}
+
+</style>
+</head>
+<body data-theme="dark">
+
+<!-- Header -->
+<header class="header">
+  <div class="logo">CONNECTLY</div>
+  <div class="header-actions">
+    <button class="icon-btn" id="searchBtn"><i class="fas fa-search"></i></button>
+    <button class="icon-btn" id="notificationBtn"><i class="fas fa-bell"></i><span class="notification-badge">3</span></button>
+    <button class="icon-btn" id="themeToggle"><i class="fas fa-moon"></i></button>
+    <button class="icon-btn" id="profileBtn"><i class="fas fa-user"></i></button>
+  </div>
+</header>
+
+<main class="main-container">
+
+  <!-- Overview Stats -->
+  <div class="section">
+    <h2>Overview</h2>
+    <div class="stats-grid">
+      <div class="stats-card">
+        <img src="https://picsum.photos/40?stat1" alt="Posts Icon">
+        <span>120</span>
+        <small>Posts</small>
+      </div>
+      <div class="stats-card">
+        <img src="https://picsum.photos/40?stat2" alt="Likes Icon">
+        <span>3.4K</span>
+        <small>Likes</small>
+      </div>
+      <div class="stats-card">
+        <img src="https://picsum.photos/40?stat3" alt="Comments Icon">
+        <span>870</span>
+        <small>Comments</small>
+      </div>
+      <div class="stats-card">
+        <img src="https://picsum.photos/40?stat4" alt="Shares Icon">
+        <span>540</span>
+        <small>Shares</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- Charts Row -->
+  <div class="section charts-row">
+    <div class="chart-card">
+      <h2>Activity Trends</h2>
+      <div class="chart-wrapper">
+        <canvas id="activityTrendChart"></canvas>
+      </div>
+
+    </div>
+    <div class="chart-card">
+      <h2>Top Communities</h2>
+      <div class="chart-wrapper">
+        <canvas id="topCommunitiesChart"></canvas>
+    </div>
+    </div>
+  </div>
+
+  <!-- Saved Posts Chart -->
+  <div class="section">
+    <h2>Saved Posts by Category</h2>
+    <div class="chart-wrapper">
+        <canvas id="savedPostsChart"></canvas>
+    </div>
+
+  </div>
+
+  <!-- Recent Activity Feed -->
+  <div class="section">
+    <h2>Recent Activity</h2>
+    <div class="activity-feed">
+      <div class="activity-card">
+        <img class="avatar" src="https://picsum.photos/40?user1" alt="User 1">
+        <div class="activity-info">
+          <span class="user">Jane Doe</span>
+          <small>Liked your post: "React Tips & Tricks"</small>
+        </div>
+      </div>
+      <div class="activity-card">
+        <img class="avatar" src="https://picsum.photos/40?user2" alt="User 2">
+        <div class="activity-info">
+          <span class="user">John Smith</span>
+          <small>Commented: "Great UI inspiration!"</small>
+        </div>
+      </div>
+      <div class="activity-card">
+        <img class="avatar" src="https://picsum.photos/40?user3" alt="User 3">
+        <div class="activity-info">
+          <span class="user">Emily Clark</span>
+          <small>Saved your post: "Python Tutorial Week 1"</small>
+        </div>
+      </div>
+      <div class="activity-card">
+        <img class="avatar" src="https://picsum.photos/40?user4" alt="User 4">
+        <div class="activity-info">
+          <span class="user">Mike Johnson</span>
+          <small>Shared your post: "UI/UX Inspirations"</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- Bottom Nav -->
+<nav class="bottom-nav">
+  <a href="index.html"><i class="fas fa-home"></i></a>
+  <a href="discover.html"><i class="fas fa-compass"></i></a>
+  <a href="communities.html"><i class="fas fa-users"></i></a>
+  <a href="saved.html"><i class="fas fa-bookmark"></i></a>
+  <a href="analytics.html" class="active"><i class="fas fa-chart-line"></i></a>
+  <a href="settings.html"><i class="fas fa-cog"></i></a>
+</nav>
+
+<script>
+let activityChart, communityChart, savedChart;
+
+/* Theme Toggle */
+const body = document.body;
+const toggle = document.getElementById('themeToggle');
+
+toggle.onclick = () => {
+    body.dataset.theme = body.dataset.theme === 'dark' ? 'light' : 'dark';
+
+    const textColor = getComputedStyle(body)
+        .getPropertyValue('--text-primary')
+        .trim();
+
+    [activityChart, communityChart, savedChart].forEach(chart => {
+        if (!chart) return;
+
+        // Update axis text
+        if (chart.options.scales) {
+            Object.values(chart.options.scales).forEach(scale => {
+                scale.ticks.color = textColor;
+            });
+        }
+
+        // Update legend text
+        if (chart.options.plugins?.legend?.labels) {
+            chart.options.plugins.legend.labels.color = textColor;
+        }
+
+        chart.update();
+    });
+};
+
+
+/* Profile Button */
+const profileBtn=document.getElementById('profileBtn');
+profileBtn.onclick = ()=> window.location.href = 'profile.html';
+
+function createCharts(textColor) {
+
+    // Activity Trend Line Chart
+    const ctxActivity = document.getElementById('activityTrendChart');
+    if (ctxActivity && !activityChart) {
+        activityChart = new Chart(ctxActivity, {
+            type: 'line',
+            data: {
+                labels: Array.from({ length: 30 }, (_, i) => `Day ${i + 1}`),
+                datasets: [{
+                    label: 'Posts',
+                    data: Array.from({ length: 30 }, () => Math.floor(Math.random() * 10) + 5),
+                    borderColor: '#6366f1',
+                    backgroundColor: 'rgba(99,102,241,0.3)',
+                    tension: 0.4,
+                    fill: true
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { labels: { color: textColor } }
+                },
+                scales: {
+                    x: { ticks: { color: textColor }, grid: { color: 'var(--border)' } },
+                    y: { ticks: { color: textColor }, grid: { color: 'var(--border)' }, beginAtZero: true }
+                }
+            }
+        });
+    }
+
+    // Top Communities Doughnut Chart
+    const ctxCommunities = document.getElementById('topCommunitiesChart');
+    if (ctxCommunities && !communityChart) {
+        communityChart = new Chart(ctxCommunities, {
+            type: 'doughnut',
+            data: {
+                labels: ['React Developers', 'Python Programmers', 'UI/UX Designers', 'JavaScript Enthusiasts'],
+                datasets: [{
+                    data: [35, 25, 20, 20],
+                    backgroundColor: [
+                        'rgba(99,102,241,0.7)',
+                        'rgba(16,185,129,0.7)',
+                        'rgba(245,158,11,0.7)',
+                        'rgba(239,68,68,0.7)'
+                    ],
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { position: 'bottom', labels: { color: textColor } }
+                }
+            }
+        });
+    }
+
+    // Saved Posts Bar Chart
+    const ctxSaved = document.getElementById('savedPostsChart');
+    if (ctxSaved && !savedChart) {
+        savedChart = new Chart(ctxSaved, {
+            type: 'bar',
+            data: {
+                labels: ['React', 'Python', 'UI/UX', 'JavaScript', 'Data Science'],
+                datasets: [{
+                    label: 'Saved Posts',
+                    data: [12, 9, 15, 7, 5],
+                    backgroundColor: [
+                        'rgba(99,102,241,0.7)',
+                        'rgba(16,185,129,0.7)',
+                        'rgba(245,158,11,0.7)',
+                        'rgba(239,68,68,0.7)',
+                        'rgba(139,92,246,0.7)'
+                    ]
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: { ticks: { color: textColor }, grid: { color: 'var(--border)' } },
+                    y: { ticks: { color: textColor }, grid: { color: 'var(--border)' }, beginAtZero: true }
+                },
+                plugins: {
+                    legend: { labels: { color: textColor } }
+                }
+            }
+        });
+    }
+}
+
+window.addEventListener('resize', () => {
+  [activityChart, communityChart, savedChart].forEach(chart => {
+    if (chart) chart.resize();
+  });
+});
+
+
+document.addEventListener('DOMContentLoaded', () => {
+    const textColor = getComputedStyle(document.body)
+        .getPropertyValue('--text-primary')
+        .trim();
+
+    createCharts(textColor);
+});
+
+
+</script>
+
+</body>
+</html>

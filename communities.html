@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Connectly - Communities</title>
+
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+/* ================= COMMUNITIES PAGE ================= */
+.main-container {
+  max-width: 960px;
+  margin: auto;
+  padding: 1rem;
+  padding-bottom: 6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.section h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+/* Search Bar */
+.search-bar {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+.search-bar input {
+  flex: 1;
+  padding: 0.6rem 1rem;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+.search-bar button {
+  padding: 0.6rem 1rem;
+  border: none;
+  border-radius: 20px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.search-bar button:hover { background: var(--accent-hover); }
+
+/* Community Card (Detailed) */
+.community-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-secondary);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+  transition: transform 0.3s;
+}
+.community-card:hover { transform: scale(1.02); }
+
+/* Community Cover Image */
+.community-card img.cover {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+
+/* Community Info */
+.community-card .community-info {
+  padding: 0.8rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.community-card .community-info span.name {
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--text-primary);
+}
+.community-card .community-info small.members {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+.community-card .community-info p.description {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin: 0.4rem 0;
+}
+
+/* Member Avatars */
+.member-avatars {
+  display: flex;
+  margin-top: 0.3rem;
+}
+.member-avatars img {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--bg-primary);
+  margin-left: -8px;
+}
+
+/* Join Button */
+.community-card button {
+  align-self: flex-end;
+  margin-top: 0.6rem;
+  padding: 0.4rem 0.8rem;
+  border: none;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.community-card button.joined { background: var(--success); }
+.community-card button:hover { transform: scale(1.05); }
+
+/* Responsive */
+@media(max-width:768px){
+  .community-card .community-info p.description { font-size: 0.85rem; }
+  .member-avatars img { width:24px; height:24px; margin-left:-6px; }
+  .community-card button { width: 100%; }
+}
+
+/* ================= BOTTOM NAV ================= */
+.bottom-nav{
+  position:fixed;bottom:0;left:0;right:0;
+  height:70px;
+  background:var(--bg-secondary);
+  border-top:1px solid var(--border);
+  display:flex;justify-content:space-around;align-items:center;
+}
+.bottom-nav a{color:var(--text-secondary);font-size:1.2rem;text-decoration:none}
+.bottom-nav a.active{color:var(--accent)}
+</style>
+</head>
+<body data-theme="dark">
+
+<!-- Header -->
+<header class="header">
+  <div class="logo">
+    <i class="fas fa-circle-nodes"></i>
+    CONNECTLY
+  </div>
+  <div class="header-actions">
+    <button class="icon-btn"><i class="fas fa-search"></i></button>
+    <button class="icon-btn"><i class="fas fa-bell"></i><span class="notification-badge">3</span></button>
+    <button class="icon-btn" id="themeToggle"><i class="fas fa-moon"></i></button>
+    <button class="icon-btn" onclick="location.href='profile.html'"><i class="fas fa-user"></i></button>
+  </div>
+</header>
+
+<main class="main-container">
+
+  <!-- Search Communities -->
+  <div class="section">
+    <div class="search-bar">
+      <input type="text" placeholder="Search communities...">
+      <button><i class="fas fa-search"></i></button>
+    </div>
+  </div>
+
+  <!-- Trending Communities -->
+  <div class="section">
+    <h2>Trending Communities</h2>
+
+    <div class="community-card">
+      <img class="cover" src="https://picsum.photos/400/150?comm1" alt="React Developers">
+      <div class="community-info">
+        <span class="name">React Developers</span>
+        <small class="members">1.2K members</small>
+        <p class="description">A community for React enthusiasts sharing tips, tutorials, and projects.</p>
+        <div class="member-avatars">
+          <img src="https://picsum.photos/28?user1">
+          <img src="https://picsum.photos/28?user2">
+          <img src="https://picsum.photos/28?user3">
+        </div>
+        <button>Join</button>
+      </div>
+    </div>
+
+    <div class="community-card">
+      <img class="cover" src="https://picsum.photos/400/150?comm2" alt="UI/UX Designers">
+      <div class="community-info">
+        <span class="name">UI/UX Designers</span>
+        <small class="members">980 members</small>
+        <p class="description">Discuss design trends, share portfolios, and improve user experiences.</p>
+        <div class="member-avatars">
+          <img src="https://picsum.photos/28?user4">
+          <img src="https://picsum.photos/28?user5">
+          <img src="https://picsum.photos/28?user6">
+        </div>
+        <button>Join</button>
+      </div>
+    </div>
+
+    <div class="community-card">
+      <img class="cover" src="https://picsum.photos/400/150?comm3" alt="JavaScript Enthusiasts">
+      <div class="community-info">
+        <span class="name">JavaScript Enthusiasts</span>
+        <small class="members">2.3K members</small>
+        <p class="description">For developers passionate about JS frameworks, libraries, and coding challenges.</p>
+        <div class="member-avatars">
+          <img src="https://picsum.photos/28?user7">
+          <img src="https://picsum.photos/28?user8">
+          <img src="https://picsum.photos/28?user9">
+        </div>
+        <button>Join</button>
+      </div>
+    </div>
+
+    <div class="community-card">
+      <img class="cover" src="https://picsum.photos/400/150?comm4" alt="Python Programmers">
+      <div class="community-info">
+        <span class="name">Python Programmers</span>
+        <small class="members">1.5K members</small>
+        <p class="description">A place to share Python projects, code snippets, and learning resources.</p>
+        <div class="member-avatars">
+          <img src="https://picsum.photos/28?user10">
+          <img src="https://picsum.photos/28?user11">
+          <img src="https://picsum.photos/28?user12">
+        </div>
+        <button>Join</button>
+      </div>
+    </div>
+
+  </div>
+
+</main>
+
+<!-- Bottom Nav -->
+<nav class="bottom-nav">
+  <a href="index.html"><i class="fas fa-home"></i></a>
+  <a href="discover.html"><i class="fas fa-compass"></i></a>
+  <a href="communities.html" class="active"><i class="fas fa-users"></i></a>
+  <a href="saved.html"><i class="fas fa-bookmark"></i></a>
+  <a href="analytics.html"><i class="fas fa-chart-line"></i></a>
+  <a href="settings.html"><i class="fas fa-cog"></i></a>
+</nav>
+
+<script>
+/* Theme Toggle */
+const body=document.body;
+const toggle=document.getElementById('themeToggle');
+toggle.onclick=()=> body.dataset.theme = body.dataset.theme==='dark'?'light':'dark';
+
+/* Profile Button */
+const profileBtn=document.getElementById('profileBtn');
+profileBtn.onclick = ()=> window.location.href = 'profile.html';
+
+/* Join Button Animation */
+document.querySelectorAll('.community-card button').forEach(btn=>{
+  btn.onclick=()=>{
+    if(btn.classList.contains('joined')){
+      btn.classList.remove('joined');
+      btn.innerText='Join';
+    } else {
+      btn.classList.add('joined');
+      btn.innerText='Joined';
+    }
+  }
+});
+</script>
+
+</body>
+</html>

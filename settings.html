@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Connectly - Settings</title>
+
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+/* ================= SETTINGS PAGE ================= */
+.main-container {
+  max-width: 900px;
+  margin: auto;
+  padding: 1rem;
+  padding-bottom: 6rem; /* space for bottom nav */
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Profile Card */
+.profile-card {
+  background: var(--bg-secondary);
+  border-radius: 16px;
+  padding: 1.2rem;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.profile-card img {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.profile-info h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.profile-info small {
+  color: var(--text-secondary);
+}
+
+/* Settings Section */
+.settings-section {
+  background: var(--bg-secondary);
+  border-radius: 16px;
+  padding: 1rem;
+}
+
+.settings-section h2 {
+  font-size: 1.2rem;
+  margin-bottom: 0.8rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.4rem;
+}
+
+/* Setting Row */
+.setting-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.setting-item:last-child {
+  border-bottom: none;
+}
+
+.setting-item span {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.setting-item i {
+  color: var(--accent);
+}
+
+/* Toggle Switch */
+.toggle {
+  position: relative;
+  width: 42px;
+  height: 22px;
+}
+
+.toggle input {
+  display: none;
+}
+
+.slider {
+  position: absolute;
+  inset: 0;
+  background: var(--bg-tertiary);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.slider::before {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  left: 2px;
+  top: 2px;
+  background: white;
+  border-radius: 50%;
+  transition: 0.3s;
+}
+
+.toggle input:checked + .slider {
+  background: var(--accent);
+}
+
+.toggle input:checked + .slider::before {
+  transform: translateX(20px);
+}
+
+/* Animations */
+.content, .settings-section {
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.5);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal.show { display: flex; }
+
+.modal-content {
+  background: var(--bg-secondary);
+  padding: 1.2rem;
+  border-radius: 16px;
+  width: 90%;
+  max-width: 400px;
+}
+
+.modal-content input {
+  width: 100%;
+  padding: 0.6rem;
+  margin: 0.4rem 0;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 0.8rem;
+}
+
+.btn {
+  padding: 0.5rem 0.9rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+
+.btn.primary { background: var(--accent); color: white; }
+.btn.secondary { background: var(--bg-tertiary); }
+
+/* Language Select */
+select {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  padding: 0.4rem;
+  border-radius: 8px;
+}
+
+/* Devices */
+.device-list p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin: 0.3rem 0;
+}
+
+
+/* Danger Zone */
+.danger {
+  color: var(--danger);
+}
+
+/* ================= BOTTOM NAV ================= */
+.bottom-nav{
+  position:fixed;bottom:0;left:0;right:0;
+  height:70px;
+  background:var(--bg-secondary);
+  border-top:1px solid var(--border);
+  display:flex;justify-content:space-around;align-items:center;
+}
+.bottom-nav a{color:var(--text-secondary);font-size:1.2rem;text-decoration:none}
+.bottom-nav a.active{color:var(--accent)}
+
+</style>
+</head>
+
+<body data-theme="dark">
+
+<!-- Header -->
+<header class="header">
+  <div class="logo">
+    <i class="fas fa-circle-nodes"></i>
+    CONNECTLY
+  </div>
+  <div class="header-actions">
+    <button class="icon-btn"><i class="fas fa-search"></i></button>
+    <button class="icon-btn"><i class="fas fa-bell"></i><span class="notification-badge">3</span></button>
+    <button class="icon-btn" id="themeToggle"><i class="fas fa-moon"></i></button>
+    <button class="icon-btn" onclick="location.href='profile.html'"><i class="fas fa-user"></i></button>
+  </div>
+</header>
+
+<!-- Main -->
+<main class="main-container">
+
+  <!-- Profile Overview -->
+  <div class="profile-card">
+    <img src="images/my image.png" alt="Profile">
+    <div class="profile-info">
+      <h3>Eniola Omoniyi</h3>
+      <small>@eniola_connectly</small>
+    </div>
+  </div>
+
+  <!-- Account Settings -->
+  <div class="settings-section">
+    <h2>Account</h2>
+
+    <div class="setting-item">
+      <span><i class="fas fa-user-edit"></i> Edit Profile</span>
+      <i class="fas fa-chevron-right"></i>
+    </div>
+
+    <div class="setting-item">
+      <span><i class="fas fa-lock"></i> Change Password</span>
+      <i class="fas fa-chevron-right"></i>
+    </div>
+
+    <div class="setting-item">
+      <span><i class="fas fa-shield-alt"></i> Privacy</span>
+      <i class="fas fa-chevron-right"></i>
+    </div>
+  </div>
+
+  <!-- Preferences -->
+  <div class="settings-section">
+    <h2>Preferences</h2>
+
+    <div class="setting-item">
+      <span><i class="fas fa-moon"></i> Dark Mode</span>
+      <label class="toggle">
+        <input type="checkbox" id="darkToggle" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="setting-item">
+      <span><i class="fas fa-bell"></i> Notifications</span>
+      <label class="toggle">
+        <input type="checkbox" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+    <div class="setting-item">
+        <span><i class="fas fa-globe"></i> Language</span>
+        <select id="languageSelect">
+            <option value="en">English</option>
+            <option value="fr">Français</option>
+            <option value="es">Español</option>
+        </select>
+    </div>
+
+  </div>
+
+  <!-- Security -->
+  <div class="settings-section">
+    <h2>Security</h2>
+
+    <div class="setting-item">
+      <span><i class="fas fa-mobile-alt"></i> Two-Factor Authentication</span>
+      <label class="toggle">
+        <input type="checkbox">
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="setting-item danger">
+      <span><i class="fas fa-sign-out-alt"></i> Log Out</span>
+    </div>
+    <div class="setting-item">
+        <span><i class="fas fa-laptop"></i> Connected Devices</span>
+        <i class="fas fa-chevron-right"></i>
+        </div>
+
+        <div class="device-list">
+        <p><i class="fas fa-mobile-alt"></i> iPhone 13 • Lagos</p>
+        <p><i class="fas fa-laptop"></i> Chrome • Windows</p>
+    </div>
+
+  </div>
+
+</main>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav">
+  <a href="index.html"><i class="fas fa-home"></i></a>
+  <a href="discover.html"><i class="fas fa-compass"></i></a>
+  <a href="communities.html"><i class="fas fa-users"></i></a>
+  <a href="saved.html"><i class="fas fa-bookmark"></i></a>
+  <a href="analytics.html"><i class="fas fa-chart-line"></i></a>
+  <a href="settings.html" class="active"><i class="fas fa-cog"></i></a>
+</nav>
+
+<!-- Password Modal -->
+<div class="modal" id="passwordModal">
+  <div class="modal-content">
+    <h3>Change Password</h3>
+
+    <input type="password" placeholder="Current Password">
+    <input type="password" placeholder="New Password">
+    <input type="password" placeholder="Confirm Password">
+
+    <div class="modal-actions">
+      <button class="btn secondary" onclick="closeModal()">Cancel</button>
+      <button class="btn primary">Update</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const body = document.body;
+
+/* ---------- THEME ---------- */
+const themeToggle = document.getElementById('themeToggle');
+const darkToggle = document.getElementById('darkToggle');
+
+function applyTheme(theme) {
+  body.dataset.theme = theme;
+  localStorage.setItem('theme', theme);
+  darkToggle.checked = theme === 'dark';
+}
+
+themeToggle.onclick = () => {
+  applyTheme(body.dataset.theme === 'dark' ? 'light' : 'dark');
+};
+
+darkToggle.onchange = () => {
+  applyTheme(darkToggle.checked ? 'dark' : 'light');
+};
+
+applyTheme(localStorage.getItem('theme') || 'dark');
+
+/* ---------- PASSWORD MODAL ---------- */
+const passwordModal = document.getElementById('passwordModal');
+
+document.querySelector('.fa-lock').parentElement.onclick = () => {
+  passwordModal.classList.add('show');
+};
+
+function closeModal() {
+  passwordModal.classList.remove('show');
+}
+
+/* ---------- LANGUAGE ---------- */
+const languageSelect = document.getElementById('languageSelect');
+languageSelect.value = localStorage.getItem('lang') || 'en';
+
+languageSelect.onchange = () => {
+  localStorage.setItem('lang', languageSelect.value);
+};
+
+/* ---------- NOTIFICATION TOGGLES ---------- */
+document.querySelectorAll('.toggle input').forEach(toggle => {
+  toggle.onchange = () => {
+    localStorage.setItem(toggle.id || toggle.parentElement.textContent, toggle.checked);
+  };
+});
+</script>
+
+</body>
+</html>

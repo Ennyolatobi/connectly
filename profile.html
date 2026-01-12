@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Eniola Omoniyi • Profile</title>
+<link rel="icon" type="image/png" href="images/favicon.png">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+/* ================= THEME ================= */
+:root {
+  --bg-primary:#0a0a0a;
+  --bg-secondary:#151515;
+  --bg-tertiary:#1f1f1f;
+  --text-primary:#ffffff;
+  --text-secondary:#a0a0a0;
+  --accent:#6366f1;
+  --border:#2a2a2a;
+  --success:#10b981;
+}
+
+[data-theme="light"] {
+  --bg-primary:#ffffff;
+  --bg-secondary:#f5f5f5;
+  --bg-tertiary:#e5e5e5;
+  --text-primary:#0a0a0a;
+  --text-secondary:#6b7280;
+  --border:#d1d5db;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  background:var(--bg-primary);
+  color:var(--text-primary);
+  padding-bottom:90px;
+  transition:.3s;
+}
+
+/* ================= HEADER ================= */
+.header{
+  position:sticky;top:0;z-index:1000;
+  background:var(--bg-secondary);
+  border-bottom:1px solid var(--border);
+  padding:1rem 1.5rem;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.logo{
+  font-weight:800;font-size:1.4rem;
+  background:linear-gradient(135deg,var(--accent),#8b5cf6);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.icon-btn{
+  width:40px;height:40px;border-radius:50%;
+  background:var(--bg-tertiary);
+  border:none;color:var(--text-primary);
+  cursor:pointer;
+}
+.icon-btn:hover{background:var(--accent)}
+
+/* ================= PROFILE ================= */
+.container{max-width:960px;margin:auto}
+
+/* Cover */
+.cover{
+  height:220px;
+  background:#222;
+  position:relative;
+  overflow:hidden;
+}
+.cover img{
+  width:100%;height:100%;object-fit:cover;
+}
+
+/* Avatar */
+.avatar{
+  width:140px;height:140px;border-radius:50%;
+  background:linear-gradient(135deg,#111,#333);
+  position:absolute;bottom:-10px;left:20px;
+  border:5px solid var(--bg-primary);
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.avatar img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* Presence */
+.presence{
+  position:absolute;bottom:12px;right:12px;
+  background:var(--success);
+  width:14px;height:14px;border-radius:50%;
+  border:2px solid var(--bg-primary);
+}
+
+/* Profile Info */
+.profile-info{padding:90px 20px 20px}
+.profile-header{
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;
+}
+.name{
+  font-size:1.6rem;font-weight:700;
+  display:flex;align-items:center;gap:.4rem;
+}
+.verified{
+  color:var(--accent);
+  animation:pulse 1.8s infinite;
+}
+@keyframes pulse{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.15)}
+}
+
+.bio{color:var(--text-secondary);margin-top:.5rem;max-width:600px}
+
+/* Buttons */
+.actions{
+  display:flex;
+  gap:.5rem;
+}
+.btn{
+  padding:.5rem .9rem;
+  border-radius:8px;
+  border:none;
+  cursor:pointer;
+  font-weight:500;
+  font-size:.9rem;
+}
+.primary{background:var(--accent);color:#fff}
+.outline{background:transparent;border:1px solid var(--border);color:var(--text-primary)}
+
+/* Stats */
+.stats{display:flex;gap:1.5rem;margin-top:1rem}
+.stat span{font-weight:700}
+
+/* Contacts */
+.contacts{
+  display:flex;gap:1rem;flex-wrap:wrap;margin-top:1rem;
+}
+.contacts a{
+  color:var(--text-secondary);
+  text-decoration:none;
+  font-size:1.1rem;
+}
+.contacts a:hover{color:var(--accent)}
+
+/* ================= TABS ================= */
+.tabs{
+  display:flex;gap:1rem;border-bottom:1px solid var(--border);margin-top:1.5rem;
+}
+.tab{padding:.8rem;cursor:pointer;color:var(--text-secondary)}
+.tab.active{color:var(--accent);border-bottom:2px solid var(--accent)}
+/* ================= POSTS FEED ================= */
+.content#posts {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+/* ================= POST ================= */
+.post {
+  background: var(--bg-secondary);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ================= HEADER ================= */
+.post-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.8rem 1rem;
+}
+
+.post-header i {
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+/* ================= USER ================= */
+.post-user {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.post-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.post-user-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.post-user-info strong {
+  font-size: 0.9rem;
+}
+
+.post-user-info span {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+/* ================= POST IMAGE ================= */
+.post-media {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+/* ================= ACTIONS ================= */
+.post-actions {
+  display: flex;
+  gap: 1.2rem;
+  padding: 0.6rem 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.post-actions button {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.post-actions button:hover {
+  color: var(--accent);
+}
+
+.post-actions .liked {
+  color: #ef4444;
+}
+
+/* ================= CONTENT ================= */
+.post-content {
+  padding: 0.8rem 1rem 1rem;
+}
+
+.post-content h4 {
+  font-size: 1rem;
+  margin-bottom: 0.3rem;
+}
+
+.post-content p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+  .post-media {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (max-width: 480px) {
+  .post-actions {
+    gap: 0.9rem;
+  }
+
+  .post-user-info span {
+    display: none;
+  }
+}
+
+/* ACHIEVEMENT POSTS */
+.achievement-post {
+  background: var(--bg-secondary);
+  border-radius: 16px;
+  margin-bottom: 1.2rem;
+  overflow: hidden;
+}
+
+/* Header */
+.post-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 1rem;
+}
+
+.post-user {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.post-user img {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.user-info strong {
+  display: block;
+  font-size: 0.95rem;
+}
+
+.badge {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+/* Content */
+.achievement-post img {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+}
+
+/* Fix avatar size in post header */
+.post-avatar {
+  width: 42px !important;
+  height: 42px !important;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+
+.post-content {
+  padding: 1rem;
+}
+
+.post-content h4 {
+  margin-bottom: 0.4rem;
+}
+
+.post-content p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* Actions */
+.post-actions {
+  display: flex;
+  justify-content: space-around;
+  padding: 0.7rem 0.5rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.post-actions button {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.post-actions button:hover {
+  color: var(--text-primary);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .achievement-post img {
+    height: 200px;
+  }
+
+  .post-content p {
+    font-size: 0.9rem;
+  }
+}
+
+
+/* ================= ABOUT TAB ================= */
+
+.about-list{
+  list-style:none;
+  margin-top:.8rem;
+  display:flex;
+  flex-direction:column;
+  gap:.8rem;
+}
+
+.about-list li{
+  display:flex;
+  gap:.8rem;
+  align-items:flex-start;
+  color:var(--text-secondary);
+}
+
+.about-list i{
+  color:var(--accent);
+  min-width:18px;
+  margin-top:3px;
+}
+
+.skill-tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.5rem;
+  margin-top:.6rem;
+}
+
+.skill-tags span{
+  background:var(--bg-tertiary);
+  padding:.4rem .7rem;
+  border-radius:999px;
+  font-size:.8rem;
+  color:var(--text-primary);
+}
+
+/* ================= ACHIEVEMENT BADGES ================= */
+.badges{
+  display:flex;
+  flex-wrap:wrap;
+  gap:1rem;
+  margin-top:.8rem;
+}
+
+.badge{
+  display:flex;
+  align-items:center;
+  gap:.5rem;
+  background:var(--bg-tertiary);
+  padding:.5rem 1rem;
+  border-radius:12px;
+  cursor:pointer;
+  text-decoration:none;
+  color:var(--text-primary);
+  position:relative;
+  overflow:hidden;
+  transition:all .3s ease;
+}
+
+.badge:hover{
+  background:var(--accent);
+  color:#fff;
+}
+
+.badge img{
+  width:32px;
+  height:32px;
+  object-fit:contain;
+  border-radius:6px;
+}
+
+/* Hover Shine Animation */
+.badge::after{
+  content:"";
+  position:absolute;
+  top:0;
+  left:-75%;
+  width:50%;
+  height:100%;
+  background:rgba(255,255,255,0.2);
+  transform:skewX(-20deg);
+  transition:0.5s;
+}
+
+.badge:hover::after{
+  left:125%;
+}
+
+
+/* ================= MODAL ================= */
+.modal{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,.6);
+  display:none;align-items:center;justify-content:center;
+}
+.modal-content{
+  background:var(--bg-secondary);
+  padding:1.5rem;border-radius:12px;width:90%;max-width:400px;
+}
+.modal textarea{
+  width:100%;height:100px;
+  background:var(--bg-tertiary);
+  border:none;border-radius:8px;color:var(--text-primary);
+  padding:.8rem;
+}
+
+/* ================= BOTTOM NAV ================= */
+.bottom-nav{
+  position:fixed;bottom:0;left:0;right:0;
+  height:70px;
+  background:var(--bg-secondary);
+  border-top:1px solid var(--border);
+  display:flex;justify-content:space-around;align-items:center;
+}
+.bottom-nav a{color:var(--text-secondary);font-size:1.2rem;text-decoration:none}
+.bottom-nav a.active{color:var(--accent)}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:600px){
+  .profile-header{flex-direction:column}
+  .avatar{left:50%;transform:translateX(-50%)}
+}
+</style>
+</head>
+
+<body data-theme="dark">
+
+<header class="header">
+  <div class="logo"><i class="fas fa-circle-nodes"></i>CONNECTLY</div>
+  <button class="icon-btn" id="themeToggle"><i class="fas fa-moon"></i></button>
+</header>
+
+<main class="container">
+
+  <div class="cover">
+    <img src="https://picsum.photos/1200/400?tech" alt="">
+    <div class="avatar">
+      <img src="images/my image.png" alt="Profile photo">
+      <div class="presence" title="Online"></div>
+    </div>
+  </div>
+
+  <section class="profile-info">
+
+    <div class="profile-header">
+      <div>
+        <div class="name">
+          Eniola Omoniyi <i class="fas fa-check-circle verified"></i>
+        </div>
+        <div class="bio" id="bioText">
+          Frontend developer passionate about crafting responsive, accessible, and user-centric web experiences.
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn primary" id="editBioBtn">Edit Bio</button>
+        <button class="btn outline">Share</button>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><span>96</span> Posts</div>
+      <div class="stat"><span>1.8K</span> Followers</div>
+      <div class="stat"><span>420</span> Following</div>
+    </div>
+
+    <div class="contacts"> <a href="tel:07047533565"><i class="fas fa-phone"></i></a> <a href="mailto:ennyolaoluwatobiloba@gmail.com"><i class="fas fa-envelope"></i></a> <a href="https://wa.me/2347047533565" target="_blank"><i class="fab fa-whatsapp"></i></a> <a href="https://www.linkedin.com/in/eniola-tobi-omoniyi-948398381" target="_blank"><i class="fab fa-linkedin"></i></a> <a href="https://eniolaomoniyi.netlify.app/" target="_blank"><i class="fas fa-globe"></i></a> </div>
+
+    <div class="tabs">
+      <div class="tab active" data-tab="posts">Posts</div>
+      <div class="tab" data-tab="about">About</div>
+      <div class="tab" data-tab="portfolio">Portfolio</div>
+      <div class="tab" data-tab="resume">Resume</div>
+    </div>
+
+    <!-- POSTS -->
+    <!-- POSTS -->
+    <div class="content" id="posts">
+
+      <!-- Post 1 -->
+      <div class="post">
+
+        <div class="post-header">
+          <div class="post-user">
+            <img src="images/my image.png" alt="user" class="post-avatar">
+            <div class="post-user-info">
+              <strong>Eniola Omoniyi</strong>
+              <span>Frontend Developer</span>
+            </div>
+          </div>
+          <i class="fas fa-ellipsis-h"></i>
+        </div>
+
+        <!-- Main post image -->
+        <img src="https://picsum.photos/600/400?code" alt="post image" class="post-media">
+
+        <div class="post-actions">
+          <button class="like-btn">
+            <i class="far fa-heart"></i>
+            <span>128</span>
+          </button>
+          <button>
+            <i class="far fa-comment"></i>
+            <span>24</span>
+          </button>
+          <button>
+            <i class="far fa-paper-plane"></i>
+          </button>
+        </div>
+
+        <div class="post-content">
+          <h4>Building Responsive Interfaces</h4>
+          <p>
+            Exploring mobile-first design principles using HTML, CSS Grid,
+            and Flexbox to create scalable, accessible UI layouts.
+          </p>
+        </div>
+      </div>
+
+      <!-- Post 2 -->
+      <div class="post">
+
+        <div class="post-header">
+          <div class="post-user">
+            <img src="images/my image.png" alt="user" class="post-avatar">
+            <div class="post-user-info">
+              <strong>Eniola Omoniyi</strong>
+              <span>JavaScript Enthusiast</span>
+            </div>
+          </div>
+          <i class="fas fa-ellipsis-h"></i>
+        </div>
+
+        <img src="https://picsum.photos/600/400?javascript" alt="post image" class="post-media">
+
+        <div class="post-actions">
+          <button class="like-btn">
+            <i class="far fa-heart"></i>
+            <span>201</span>
+          </button>
+          <button>
+            <i class="far fa-comment"></i>
+            <span>37</span>
+          </button>
+          <button>
+            <i class="far fa-paper-plane"></i>
+          </button>
+        </div>
+
+        <div class="post-content">
+          <h4>JavaScript State Management</h4>
+          <p>
+            Building clean, framework-free state logic for modals,
+            tabs, and UI interactions using vanilla JavaScript.
+          </p>
+        </div>
+      </div>
+      <!-- ACHIEVEMENT POST -->
+      <div class="post achievement-post">
+        <div class="post-header">
+          <div class="post-user">
+            <img src="images/my image.png" alt="user" class="post-avatar">
+            <div class="user-info">
+              <strong>Eniola Omoniyi</strong>
+              <span class="badge">🏆 Achievement</span>
+            </div>
+          </div>
+          <i class="fas fa-ellipsis-h"></i>
+        </div>
+
+        <img src="https://picsum.photos/600/400?achievement" alt="achievement">
+
+        <div class="post-content">
+          <h4>🎉 Data Fundamentals Completed – IBM</h4>
+          <p>
+            Successfully completed the <strong>IBM Data Fundamentals</strong> program,
+            strengthening my foundation in data analytics, problem-solving, and structured thinking.
+          </p>
+        </div>
+
+        <div class="post-actions">
+          <button class="like-btn">
+            <i class="far fa-heart"></i><span>312</span>
+          </button>
+          <button>
+            <i class="far fa-comment"></i><span>48</span>
+          </button>
+          <button>
+            <i class="far fa-paper-plane"></i>
+          </button>
+          <button class="save-btn">
+            <i class="far fa-bookmark"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- SECOND ACHIEVEMENT -->
+      <div class="post achievement-post">
+        <div class="post-header">
+          <div class="post-user">
+            <img src="images/my image.png" alt="Eniola Omoniyi" class="post-avatar">
+            <div class="user-info">
+              <strong>Eniola Omoniyi</strong>
+              <span class="badge">🎓 Education</span>
+            </div>
+          </div>
+          <i class="fas fa-ellipsis-h"></i>
+        </div>
+
+        <img src="https://picsum.photos/600/400?graduation" alt="graduation">
+
+        <div class="post-content">
+          <h4>🎓 Convocation Day – University of Ibadan</h4>
+          <p>
+            Graduated with honors, marking a major milestone in my academic and professional journey.
+          </p>
+        </div>
+
+        <div class="post-actions">
+          <button class="like-btn">
+            <i class="far fa-heart"></i><span>520</span>
+          </button>
+          <button>
+            <i class="far fa-comment"></i><span>96</span>
+          </button>
+          <button>
+            <i class="far fa-paper-plane"></i>
+          </button>
+          <button class="save-btn">
+            <i class="far fa-bookmark"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- THIRD ACHIEVEMENT -->
+      <div class="post achievement-post">
+        <div class="post-header">
+          <div class="post-user">
+            <img src="images/my image.png" alt="Eniola Omoniyi" class="post-avatar">
+            <div class="user-info">
+              <strong>Eniola Omoniyi</strong>
+              <span class="badge">🚀 Career</span>
+            </div>
+          </div>
+          <i class="fas fa-ellipsis-h"></i>
+        </div>
+
+        <img src="https://picsum.photos/600/400?coding" alt="coding">
+
+        <div class="post-content">
+          <h4>🚀 Started Frontend & Backend Engineering – ALX</h4>
+          <p>
+            Officially started my engineering journey at <strong>ALX Africa</strong>,
+            focusing on scalable systems, APIs, and modern web development.
+          </p>
+        </div>
+
+        <div class="post-actions">
+          <button class="like-btn">
+            <i class="far fa-heart"></i><span>402</span>
+          </button>
+          <button>
+            <i class="far fa-comment"></i><span>63</span>
+          </button>
+          <button>
+            <i class="far fa-paper-plane"></i>
+          </button>
+          <button class="save-btn">
+            <i class="far fa-bookmark"></i>
+          </button>
+        </div>
+      </div>
+
+
+    </div>
+
+    <!-- ABOUT -->
+    <div class="content" id="about" style="display:none">
+
+      <!-- Intro -->
+      <div class="card">
+        <h3>About</h3>
+        <p style="color:var(--text-secondary);margin-top:.6rem;line-height:1.6">
+          Enthusiastic <strong>Frontend Developer</strong> with hands-on experience building
+          responsive, accessible, and user-focused web applications.
+          Skilled in translating ideas and complex requirements into
+          clean, functional interfaces using modern web technologies.
+        </p>
+      </div>
+
+      <!-- Quick Info -->
+      <div class="card">
+        <h4>Basic Info</h4>
+        <ul class="about-list">
+          <li><i class="fas fa-briefcase"></i> Frontend Developer</li>
+          <li><i class="fas fa-map-marker-alt"></i> Lagos, Nigeria</li>
+          <li><i class="fas fa-code"></i> HTML, CSS, JavaScript, React</li>
+          <li><i class="fas fa-globe"></i> Open to remote & collaborative projects</li>
+        </ul>
+      </div>
+
+      <!-- Education -->
+      <div class="card">
+        <h4>Education</h4>
+        <ul class="about-list">
+          <li>
+            <i class="fas fa-graduation-cap"></i>
+            <div>
+              <strong>B.Sc Political Science</strong><br>
+              University of Ibadan (2020 – 2024)
+            </div>
+          </li>
+          <li>
+            <i class="fas fa-certificate"></i>
+            <div>
+              <strong>Web Development</strong> — IBM<br>
+              <span style="color:var(--text-secondary)">Feb 2025 – May 2025</span>
+            </div>
+          </li>
+          <li>
+            <i class="fas fa-certificate"></i>
+            <div>
+              <strong>Professional Foundation</strong> — ALX Africa<br>
+              <span style="color:var(--text-secondary)">2025 – Present</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Skills -->
+      <div class="card">
+        <h4>Skills & Strengths</h4>
+        <div class="skill-tags">
+          <span>Problem Solving</span>
+          <span>Responsive Design</span>
+          <span>UI/UX Thinking</span>
+          <span>Debugging</span>
+          <span>Team Collaboration</span>
+          <span>Communication</span>
+        </div>
+      </div>
+
+      <!-- Interests -->
+      <div class="card">
+        <h4>Interests</h4>
+        <p style="color:var(--text-secondary)">
+          Software development, UI animations, accessibility,
+          learning new technologies, building personal projects,
+          and contributing to collaborative tech communities.
+        </p>
+      </div>
+
+      <!-- Achievements / Certificates -->
+      <div class="card">
+        <h4>Achievements & Certificates</h4>
+        <div class="badges">
+          <a href="https://www.ibm.com/certify/" target="_blank" class="badge">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/4/4b/IBM_logo.svg" alt="IBM">
+            <span>Web Development - IBM</span>
+          </a>
+          <a href="https://www.alxafrica.com/" target="_blank" class="badge">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/66/ALX_Africa_Logo.png" alt="ALX">
+            <span>Professional Foundation - ALX Africa</span>
+          </a>
+          <a href="https://www.ibm.com/certify/" target="_blank" class="badge">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/4/4b/IBM_logo.svg" alt="IBM">
+            <span>Data Fundamentals - IBM</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="content" id="portfolio" style="display:none">
+      <div class="card">
+        🌐 Portfolio: <a href="https://eniolaomoniyi.netlify.app/" target="_blank">eniolaomoniyi.netlify.app</a>
+      </div>
+    </div>
+
+
+    <!-- RESUME -->
+    <div class="content" id="resume" style="display:none">
+      <div class="card">
+        🎓 ALX Africa • IBM • University of Ibadan<br>
+        🏆 Professional Foundation & Web Development<br>
+        💼 Aspiring Frontend Engineer
+      </div>
+    </div>
+
+  </section>
+</main>
+
+<nav class="bottom-nav">
+  <a href="index.html"><i class="fas fa-home"></i></a>
+  <a href="discover.html"><i class="fas fa-compass"></i></a>
+  <a href="communities.html"><i class="fas fa-users"></i></a>
+  <a href="saved.html"><i class="fas fa-bookmark"></i></a>
+  <a href="profile.html" class="active"><i class="fas fa-user"></i></a>
+  <a href="analytics.html"><i class="fas fa-chart-line"></i></a>
+  <a href="settings.html"><i class="fas fa-cog"></i></a>
+</nav>
+
+<div class="modal" id="bioModal">
+  <div class="modal-content">
+    <h3>Edit Bio</h3>
+    <textarea id="bioInput"></textarea><br><br>
+    <button class="btn primary" id="saveBio">Save</button>
+  </div>
+</div>
+
+<script>
+document.querySelectorAll('.tab').forEach(tab=>{
+  tab.onclick=()=>{
+    document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'))
+    document.querySelectorAll('.content').forEach(c=>c.style.display='none')
+    tab.classList.add('active')
+    document.getElementById(tab.dataset.tab).style.display='block'
+  }
+})
+
+const modal=document.getElementById('bioModal')
+document.getElementById('editBioBtn').onclick=()=>{
+  modal.style.display='flex'
+  bioInput.value=bioText.innerText
+}
+saveBio.onclick=()=>{
+  bioText.innerText=bioInput.value
+  modal.style.display='none'
+}
+
+themeToggle.onclick=()=>{
+  document.body.dataset.theme =
+    document.body.dataset.theme === 'dark' ? 'light' : 'dark'
+}
+
+/* Like button interaction */
+document.querySelectorAll('.like-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const icon = btn.querySelector('i')
+    const count = btn.querySelector('span')
+
+    if(!btn.classList.contains('liked')){
+      btn.classList.add('liked')
+      icon.classList.remove('far')
+      icon.classList.add('fas')
+      count.textContent = parseInt(count.textContent) + 1
+    }else{
+      btn.classList.remove('liked')
+      icon.classList.remove('fas')
+      icon.classList.add('far')
+      count.textContent = parseInt(count.textContent) - 1
+    }
+  })
+})
+</script>
+
+</body>
+</html>

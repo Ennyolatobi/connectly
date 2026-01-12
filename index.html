@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connectly - Feed</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body data-theme="dark">
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <i class="fas fa-circle-nodes"></i>
+            CONNECTLY
+        </div>
+        <div class="header-actions">
+            <button class="icon-btn" id="searchBtn" title="Search">
+                <i class="fas fa-search"></i>
+            </button>
+            <button class="icon-btn" id="notificationBtn" title="Notifications">
+                <i class="fas fa-bell"></i>
+                <span class="notification-badge">3</span>
+            </button>
+            <button class="icon-btn" id="themeToggle" title="Toggle Theme">
+                <i class="fas fa-moon"></i>
+            </button>
+            <button class="icon-btn" id="profileBtn" title="Profile">
+                <i class="fas fa-user"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Left Sidebar -->
+        <aside class="sidebar">
+            <nav>
+              <a href="index.html" class="nav-item active"><i class="fas fa-home"></i><span>Home</span></a>
+              <a href="discover.html" class="nav-item"><i class="fas fa-compass"></i><span>Discover</span></a>
+              <a href="communities.html" class="nav-item"><i class="fas fa-users"></i><span>Communities</span></a>
+              <a href="saved.html" class="nav-item"><i class="fas fa-bookmark"></i><span>Saved</span></a>
+              <a href="analytics.html" class="nav-item"><i class="fas fa-chart-line"></i><span>Analytics</span></a>
+              <a href="settings.html" class="nav-item"><i class="fas fa-cog"></i><span>Settings</span></a>
+            </nav>
+        </aside>
+
+        <!-- Main Feed -->
+      <div class="content-area">      
+        <main class="feed">
+            <!-- Stories -->
+            <div class="stories-container">
+                <div class="story" data-user="you">
+                  <div class="story-avatar">
+                      <div class="story-avatar-inner">+</div>
+                      <span class="presence-dot"></span>
+                  </div>
+                  <div class="story-name">Your Story</div>
+                </div>
+
+                <div class="story" data-user="alex">
+                    <div class="story-avatar">
+                        <div class="story-avatar-inner">A</div>
+                        <span class="presence-dot"></span>
+                    </div>
+                    <div class="story-name">Alex</div>
+                </div>
+
+                <div class="story" data-user="sarah">
+                    <div class="story-avatar">
+                        <div class="story-avatar-inner">S</div>
+                        <span class="presence-dot"></span>
+                    </div>
+                    <div class="story-name">Sarah</div>
+                </div>
+
+                <div class="story" data-user="mike">
+                    <div class="story-avatar">
+                        <div class="story-avatar-inner">M</div>
+                        <span class="presence-dot"></span>
+                    </div>
+                    <div class="story-name">Mike</div>
+                </div>
+
+                <div class="story" data-user="jessica">
+                    <div class="story-avatar">
+                        <div class="story-avatar-inner">J</div>
+                        <span class="presence-dot"></span>
+                    </div>
+                    <div class="story-name">Jessica</div>
+                </div>
+
+            </div>
+
+            <!-- Post Creator -->
+            <div class="post-creator">
+                <div class="mood-selector">
+                    <button class="mood-btn active" data-mood="😊 Happy">😊 Happy</button>
+                    <button class="mood-btn" data-mood="💭 Thoughtful">💭 Thoughtful</button>
+                    <button class="mood-btn" data-mood="🎉 Excited">🎉 Excited</button>
+                    <button class="mood-btn" data-mood="🤔 Curious">🤔 Curious</button>
+                    <button class="mood-btn" data-mood="💪 Motivated">💪 Motivated</button>
+                    <button class="mood-btn" data-mood="🌟 Inspired">🌟 Inspired</button>
+                </div>
+                <textarea class="post-input" placeholder="What's on your mind? Share your moment..."></textarea>
+                <div class="post-actions">
+                    <div class="post-tools">
+                        <button class="tool-btn" title="Add Image">
+                            <i class="fas fa-image"></i>
+                        </button>
+                        <button class="tool-btn" title="Add Video">
+                            <i class="fas fa-video"></i>
+                        </button>
+                        <button class="tool-btn" title="Add Poll">
+                            <i class="fas fa-poll"></i>
+                        </button>
+                        <button class="tool-btn" title="Add Location">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </button>
+                    </div>
+                    <button class="post-btn" id="createPost">
+                        <i class="fas fa-paper-plane"></i> Share
+                    </button>
+                </div>
+            </div>
+
+            <!-- Posts -->
+            <div id="postsContainer"></div>
+        </main>
+
+        <!-- Right Sidebar -->
+        <aside class="right-sidebar">
+            <!-- Trending Widget -->
+            <div class="widget">
+                <h3 class="widget-title">
+                    <i class="fas fa-fire"></i> Trending Now
+                </h3>
+                <div class="trending-item">
+                    <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=100&h=100&fit=crop" alt="Tech" class="trending-image">
+                    <div class="trending-content">
+                        <div class="trending-topic">#TechInnovation</div>
+                        <div class="trending-count">12.5K posts</div>
+                    </div>
+                </div>
+                <div class="trending-item">
+                    <img src="https://images.unsplash.com/photo-1561214115-f2f134cc4912?w=100&h=100&fit=crop" alt="Art" class="trending-image">
+                    <div class="trending-content">
+                        <div class="trending-topic">#DigitalArt</div>
+                        <div class="trending-count">8.3K posts</div>
+                    </div>
+                </div>
+                <div class="trending-item">
+                    <img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=100&h=100&fit=crop" alt="Nature" class="trending-image">
+                    <div class="trending-content">
+                        <div class="trending-topic">#Sustainability</div>
+                        <div class="trending-count">6.7K posts</div>
+                    </div>
+                </div>
+                <div class="trending-item">
+                    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=100&h=100&fit=crop" alt="Code" class="trending-image">
+                    <div class="trending-content">
+                        <div class="trending-topic">#WebDevelopment</div>
+                        <div class="trending-count">5.2K posts</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Suggested Connections -->
+            <div class="widget">
+                <h3 class="widget-title">
+                    <i class="fas fa-user-plus"></i> Suggested For You
+                </h3>
+                <div class="connection-item">
+                    <div class="connection-avatar">E</div>
+                    <div class="connection-info">
+                        <div class="connection-name">Emma Wilson</div>
+                        <div class="connection-status">Designer • 12 mutual</div>
+                    </div>
+                    <button class="follow-btn">Follow</button>
+                </div>
+                <div class="connection-item">
+                    <div class="connection-avatar">D</div>
+                    <div class="connection-info">
+                        <div class="connection-name">David Chen</div>
+                        <div class="connection-status">Developer • 8 mutual</div>
+                    </div>
+                    <button class="follow-btn">Follow</button>
+                </div>
+                <div class="connection-item">
+                    <div class="connection-avatar">L</div>
+                    <div class="connection-info">
+                        <div class="connection-name">Lisa Anderson</div>
+                        <div class="connection-status">Artist • 15 mutual</div>
+                    </div>
+                    <button class="follow-btn">Follow</button>
+                </div>
+            </div>
+        </aside>
+      </div>  
+    </div>
+
+<script src="script.js"></script>
+<script>
+/* ===== Simulated User Presence ===== */
+
+const presenceData = {
+  you: { status: 'online' },
+  alex: { status: 'online' },
+  sarah: { status: 'recent', lastActive: '5m ago' },
+  mike: { status: 'offline', lastActive: '2h ago' },
+  jessica: { status: 'online' }
+};
+
+document.querySelectorAll('.story').forEach(story => {
+  const user = story.dataset.user;
+  const dot = story.querySelector('.presence-dot');
+
+  if (!presenceData[user]) return;
+
+  const userStatus = presenceData[user];
+
+  if (userStatus.status === 'online') {
+    dot.classList.add('online');
+    dot.dataset.status = '🟢 Online';
+  }
+
+  if (userStatus.status === 'recent') {
+    dot.classList.add('recent');
+    dot.dataset.status = `🕒 Active ${userStatus.lastActive}`;
+  }
+
+  if (userStatus.status === 'offline') {
+    dot.style.display = 'none';
+  }
+});
+
+/* OPTIONAL: Random presence simulation */
+setInterval(() => {
+  const dots = document.querySelectorAll('.presence-dot');
+  dots.forEach(dot => {
+    if (Math.random() > 0.7) {
+      dot.classList.toggle('online');
+    }
+  });
+}, 15000);
+</script>
+
+</body>
+</html>
